@@ -4,7 +4,7 @@ A practical guide to building a personal productivity system powered by AI agent
 
 *Based on a real system built and used daily for professional work — strategy, prioritization, meeting prep, writing, and decisions.*
 
-*Inspired by [Aman Khan](https://x.com/_amankhan) and [Tal Raviv](https://x.com/talraviv)'s [WorkOS template](https://github.com/amanaiproduct/personal-os) and [AI Product Sense](https://www.aiproductsense.com/) workshop, with knowledge architecture informed by [Andrej Karpathy](https://x.com/karpathy)'s LLM Knowledge Bases.*
+*Built on the [personal-os](https://github.com/amanaiproduct/personal-os) skeleton by [Aman Khan](https://x.com/_amankhan) and [Tal Raviv](https://x.com/talraviv). See [Acknowledgments](#acknowledgments) for what comes from where, and [What's Different Here](#whats-different-here) for what this adds.*
 
 ---
 
@@ -480,13 +480,33 @@ If you want to understand the mechanics behind what you've built, these topics a
 
 ---
 
+## What's Different Here
+
+The skeleton this builds on gives you a task manager: a backlog, task files with frontmatter, goals to prioritize against, and an `AGENTS.md` telling the agent how to run the loop. That part is theirs and it works. Use it on its own and you will get value on day one.
+
+Everything below is what got added over a year of running the thing daily. Take the pieces that fit your work.
+
+**The raw/synthesized split.** The upstream `Knowledge/` folder is one flat place for reference documents. Splitting it into `raw/` (evidence, never modified after it lands) and `synthesized/` (understanding, agent-maintained, always citing its sources) is the single change that made the knowledge base trustworthy. Without it, the agent eventually overwrites the meeting note while updating the summary, and you stop trusting either one.
+
+**Commit your knowledge.** The upstream template gitignores your tasks and notes so they stay local. Putting them in a private git repo instead costs nothing and buys you the ability to ask *when did I change my mind about this*. Task checkboxes lie about what happened. Commit history doesn't.
+
+**Workflows for thinking, not just doing.** Backlog processing and daily standup handle execution. Pattern detection, contradiction surfacing, and idea-evolution tracing do something else: they interrogate what you've accumulated and tell you things you didn't ask about. This is the part people underestimate before they have enough notes for it to work, and the part they rely on most afterward.
+
+**Confidence thresholds on inference.** Profiles of the people you work with are useful, and an agent asserting confident patterns from two observations is worse than useless. The fix is an explicit rule: under 3 observations, show the data but claim no pattern; 3–6, call it a tendency; 7+, state it plainly. Any system that infers things about people needs some version of this.
+
+**A reviewer that reads cold.** One agent drafts in your voice. A second, with no memory of the drafting, audits the result against your voice guide and real samples, and returns a punch list. The independence is the point. The agent that wrote the draft is the worst possible judge of it.
+
+**Guardrails that assume the agent will be wrong.** Immutable `raw/`. A contradiction check before anything is written to `synthesized/`. Archive instead of delete, always. A hard boundary the agent may not read across. None of these were designed up front. Each one exists because something went wrong first.
+
+---
+
 ## Acknowledgments
 
 This system builds on the work of others.
 
 **Aman Khan and Tal Raviv** created the original [WorkOS template](https://github.com/amanaiproduct/personal-os) and the [How to Build AI Product Sense](https://www.aiproductsense.com/) workshop that introduced the "build your own AI operating system" approach as a vehicle for learning AI engineering concepts. The folder structure, AGENTS.md convention, and backlog-to-task workflow in this guide trace directly to their work.
 
-**Andrej Karpathy** described the raw-source + LLM-compiled-wiki architecture in his [LLM Knowledge Bases post](https://x.com/karpathy) (April 2026). The `raw/` vs `synthesized/` boundary, the ingest ceremony, and the knowledge compounding stack in this guide were inspired by that pattern.
+**Andrej Karpathy** described a raw-source + LLM-compiled-wiki architecture in his [LLM Knowledge Bases post](https://x.com/karpathy) (April 2026). This guide's `raw/` vs `synthesized/` boundary was written up on March 30, 2026, before that post, so the two arrived at the same structure independently rather than one deriving from the other. Reading it did sharpen what followed: the contradiction checks, the ingest log, and the topic index owe something to seeing the same idea described by someone else. Convergence on the same design from two directions is the strongest argument that it isn't arbitrary.
 
 ---
 
