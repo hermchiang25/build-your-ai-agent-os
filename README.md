@@ -121,6 +121,8 @@ You now have two views of the same vault. Obsidian is where you think. Cursor is
 
 If you're comfortable in the terminal, there's a second entry point: [Claude Code](https://docs.anthropic.com/en/docs/claude-code), a CLI agent from Anthropic. Navigate to your `personal-os` folder and run `claude`. It reads the same files, follows the same instructions. I use both. Cursor for longer sessions, Claude Code for quick tasks from the terminal.
 
+**Want to skip the editor entirely?** [The Claude Code edition](guides/claude-code-edition.md) is this same guide written terminal-first, with no editor to install or learn. Same folder, same files, same `AGENTS.md`. Only the way you talk to the agent changes.
+
 ### Step 4: Your First Conversation
 
 Open the chat panel in Cursor and type something simple:
@@ -442,6 +444,9 @@ Obsidian is free. Cursor has a free tier and paid plans starting at $20/month. C
 ---
 
 ## What's Included in This Repo
+
+**[`guides/claude-code-edition.md`](guides/claude-code-edition.md)** — the whole guide, terminal-first, for readers who would rather not install an editor.
+
 
 The `examples/` folder contains a starter skeleton you can copy into your own vault:
 
